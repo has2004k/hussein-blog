@@ -37,12 +37,20 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 .modal-box h2{margin-top:0}.formgrid{display:grid;gap:10px}.formgrid label{font-size:13px;font-weight:700}
 .admin-panel{margin-top:22px}.admin-panel h2{margin-top:0}.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
 .notice{background:#fff8e6;border:1px solid #f0dfb2;border-radius:12px;padding:11px;color:#6d5622;font-size:13px;margin:12px 0}
-@media(max-width:560px){.top{align-items:flex-start}.brand{font-size:18px}.hero{margin-top:18px}.toolbar{align-items:stretch}.search{max-width:none}}
+.contact-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.contact-actions .btn{background:#229ED9;color:#fff;display:inline-block}
+@media(max-width:560px){.top{align-items:flex-start;flex-direction:column}.brand{font-size:18px}.hero{margin-top:18px}.toolbar{align-items:stretch}.search{max-width:none}.contact-actions{width:100%}.contact-actions .btn,.contact-actions button{flex:1;text-align:center}}
 </style>
 </head>
 <body>
 <header>
- <div class="top"><div class="brand">⚕ Pharma Academy <small>أكاديمية الصيدلة | مكتبة طلاب تقنيات الصيدلة</small></div><button class="secondary" id="adminOpen">دخول الإدارة</button></div>
+ <div class="top">
+  <div class="brand">⚕ Pharma Academy <small>أكاديمية الصيدلة | مكتبة طلاب تقنيات الصيدلة</small></div>
+  <div class="contact-actions">
+   <a class="btn" href="https://t.me/h1lkb" target="_blank" rel="noopener noreferrer">تواصل معنا عبر Telegram</a>
+   <button class="secondary" id="adminOpen">دخول الإدارة</button>
+  </div>
+ </div>
  <div class="hero"><h1>تعلّم، راجع، وتفوّق</h1><p>مصدر مرتب للملازم والاختبارات والامتحانات الدراسية</p></div>
 </header>
 <main>
