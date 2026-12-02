@@ -2,79 +2,148 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="مدونة حسين — مساحة للأفكار والمعرفة والخواطر والتقنية والصحة والثقافة.">
-<title>مدونة حسين | مساحة للأفكار</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pharma Academy | أكاديمية الصيدلة</title>
+<meta name="description" content="مكتبة تعليمية لطلاب تقنيات الصيدلة">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
-:root{--bg:#0b0d12;--panel:#121620;--panel2:#171d29;--gold:#d6b477;--muted:#a5adba;--line:#252d3b;--white:#f4f1ea}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:'Cairo',Tahoma,sans-serif;line-height:1.85}
-a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
-header{border-bottom:1px solid var(--line);background:#0b0d12ed;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{font-size:23px;font-weight:800;letter-spacing:.2px}.brand span{color:var(--gold)}
-nav{display:flex;gap:22px;color:#c3c8d1;font-size:14px}nav a:hover{color:var(--gold)}
-.hero{padding:76px 0 64px;background:radial-gradient(ellipse at 80% 15%,#6c54251f,transparent 42%),linear-gradient(135deg,#0b0d12,#101723)}
-.eyebrow{color:var(--gold);font-size:13px;letter-spacing:1px;font-weight:700}
-h1{font-size:clamp(34px,6vw,60px);line-height:1.35;margin:14px 0 12px;max-width:760px}
-.hero p{color:var(--muted);max-width:650px;margin:0 0 28px;font-size:17px}
-.btn{display:inline-block;background:var(--gold);color:#17130d;padding:11px 22px;border-radius:8px;font-weight:800}
-.btn.secondary{background:transparent;border:1px solid #5d5037;color:var(--gold);margin-right:8px}
-.stats{display:flex;gap:34px;margin-top:42px;color:var(--muted);font-size:13px}.stats strong{display:block;color:var(--white);font-size:19px}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:42px 0 20px}
-h2{font-size:25px;margin:0}.section-head p{color:var(--muted);margin:4px 0 0;font-size:13px}
-.categories{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 28px}
-.chip{border:1px solid var(--line);color:#c5cad3;padding:7px 14px;border-radius:30px;font-size:13px;cursor:pointer;background:transparent;font-family:inherit}
-.chip.active,.chip:hover{border-color:var(--gold);color:var(--gold);background:#d6b47712}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:65px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.2s}
-.card:hover{transform:translateY(-4px);border-color:#695738}
-.thumb{height:150px;background:linear-gradient(135deg,#202b3a,#473a27);display:grid;place-items:center;font-size:42px}
-.cardbody{padding:19px}.tag{color:var(--gold);font-size:12px;font-weight:700}
-.card h3{font-size:18px;margin:7px 0}.card p{font-size:13px;color:var(--muted);margin:0 0 15px}
-.meta{font-size:11px;color:#818b9b}
-.about{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;margin-bottom:60px;display:flex;gap:22px;align-items:center}
-.avatar{width:76px;height:76px;border-radius:50%;background:#d6b47720;border:1px solid #80683c;display:grid;place-items:center;color:var(--gold);font-size:28px;flex:none}
-.about p{color:var(--muted);margin:5px 0 0}
-footer{border-top:1px solid var(--line);padding:24px 0;color:#87909e;font-size:12px}
-.search{width:220px;max-width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:white;font:inherit;font-size:13px}
-.empty{color:var(--muted);padding:25px;text-align:center;display:none}
-@media(max-width:760px){nav{gap:10px;font-size:12px}.nav{height:auto;min-height:70px;flex-wrap:wrap;padding:12px 0}.brand{font-size:20px}.hero{padding:55px 0}.grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.about{align-items:flex-start}.stats{gap:20px}}
+:root{--bg:#f4f8f6;--card:#fff;--ink:#17352e;--muted:#6b8179;--green:#08785d;--green2:#0d9b75;--line:#dce9e3;--gold:#d9b76b;--shadow:0 10px 28px #123b2a12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+header{background:linear-gradient(120deg,#073f35,#08785d);color:white;padding:22px 16px 30px}
+.top{max-width:1050px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:21px;font-weight:800}.brand small{display:block;font-size:12px;color:#c7e5d9;font-weight:400}
+button,.btn{border:0;border-radius:11px;padding:10px 15px;background:var(--green);color:#fff;font-weight:700;cursor:pointer;font-size:14px}
+button:hover,.btn:hover{filter:brightness(1.07)}button.secondary{background:#e8f3ee;color:#12634f}button.danger{background:#a63d3d}
+.hero{max-width:1050px;margin:24px auto 0;padding:0 4px}.hero h1{font-size:clamp(25px,5vw,38px);margin:0 0 5px}.hero p{margin:0;color:#d8eee6}
+main{max-width:1050px;margin:24px auto;padding:0 14px 50px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:16px}
+input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px;background:white;color:var(--ink);width:100%}
+.search{max-width:360px}.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{background:#e5f0eb;color:#275b4b}.filters button.active{background:var(--green);color:white}
+.section-title{font-size:19px;margin:20px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:17px;box-shadow:var(--shadow)}
+.subject{cursor:pointer;transition:.15s}.subject:hover{transform:translateY(-2px);border-color:#8fcab5}
+.subject .en{font-size:12px;color:var(--muted);direction:ltr;text-align:right}.subject h3{margin:4px 0;font-size:18px}
+.pill{display:inline-block;border-radius:30px;background:#e8f4ef;color:#17664f;padding:3px 9px;font-size:11px;margin-top:7px}
+.hidden{display:none!important}.muted{color:var(--muted)}.back{margin-bottom:15px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs button{background:#e7f1ec;color:#245b4a}.tabs button.active{background:var(--green);color:#fff}
+.item{padding:13px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.item-title{font-weight:700}.item-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+a{color:var(--green);font-weight:700;text-decoration:none}.empty{padding:25px;text-align:center;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+.modal{position:fixed;inset:0;background:#0b211bd9;display:grid;place-items:center;padding:14px;z-index:10}
+.modal-box{background:white;border-radius:17px;padding:20px;width:min(520px,100%);max-height:90vh;overflow:auto}
+.modal-box h2{margin-top:0}.formgrid{display:grid;gap:10px}.formgrid label{font-size:13px;font-weight:700}
+.admin-panel{margin-top:22px}.admin-panel h2{margin-top:0}.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.notice{background:#fff8e6;border:1px solid #f0dfb2;border-radius:12px;padding:11px;color:#6d5622;font-size:13px;margin:12px 0}
+@media(max-width:560px){.top{align-items:flex-start}.brand{font-size:18px}.hero{margin-top:18px}.toolbar{align-items:stretch}.search{max-width:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap nav">
-<a class="brand" href="#"><span>مدونة</span> حسين</a>
-<nav><a href="#home">الرئيسية</a><a href="#articles">المقالات</a><a href="#categories">الأقسام</a><a href="#about">من أنا</a></nav>
-</div></header>
+<header>
+ <div class="top"><div class="brand">⚕ Pharma Academy <small>أكاديمية الصيدلة | مكتبة طلاب تقنيات الصيدلة</small></div><button class="secondary" id="adminOpen">دخول الإدارة</button></div>
+ <div class="hero"><h1>تعلّم، راجع، وتفوّق</h1><p>مصدر مرتب للملازم والاختبارات والامتحانات الدراسية</p></div>
+</header>
 <main>
-<section class="hero" id="home"><div class="wrap">
-<div class="eyebrow">مساحة شخصية للأفكار والمعرفة</div>
-<h1>أهلاً بك في <span style="color:var(--gold)">مدونة حسين</span></h1>
-<p>هنا أشارك ما يلفت انتباهي؛ أفكار وخواطر، معلومات علمية وثقافية، تقنية، صحة، وتجارب من الحياة. مساحة مفتوحة للتعلّم والاكتشاف.</p>
-<a class="btn" href="#articles">استكشف المقالات</a><a class="btn secondary" href="#about">تعرّف عليّ</a>
-<div class="stats"><div><strong>متنوعة</strong>موضوعات وأفكار</div><div><strong>بالعربية</strong>محتوى واضح</div><div><strong>بشغف</strong>معرفة مستمرة</div></div>
-</div></section>
-<section class="wrap" id="articles">
-<div class="section-head"><div><h2>أحدث المقالات</h2><p>نماذج أولية — استبدلها بمقالاتك عند النشر</p></div><input class="search" id="search" placeholder="ابحث في المقالات..."></div>
-<div class="categories" id="categories">
-<button class="chip active" data-cat="الكل">الكل</button><button class="chip" data-cat="خواطر">خواطر</button><button class="chip" data-cat="ثقافة">ثقافة</button><button class="chip" data-cat="صحة">صحة</button><button class="chip" data-cat="تقنية">تقنية</button><button class="chip" data-cat="تطوير الذات">تطوير الذات</button>
-</div>
-<div class="grid" id="grid">
-<article class="card" data-cat="خواطر"><div class="thumb">✍️</div><div class="cardbody"><div class="tag">خواطر</div><h3>بداية صغيرة قد تصنع فرقاً كبيراً</h3><p>كل مشروع عظيم يبدأ بخطوة بسيطة، والأهم أن تستمر بالتقدم مهما كان بطيئاً.</p><div class="meta">مقال تجريبي · أضف تاريخ النشر</div></div></article>
-<article class="card" data-cat="ثقافة"><div class="thumb">📚</div><div class="cardbody"><div class="tag">ثقافة ومعرفة</div><h3>المعرفة رحلة لا تنتهي</h3><p>التعلّم لا يتوقف عند حدود الدراسة؛ فكل يوم يحمل فرصة لاكتشاف شيء جديد.</p><div class="meta">مقال تجريبي · أضف تاريخ النشر</div></div></article>
-<article class="card" data-cat="تقنية"><div class="thumb">💻</div><div class="cardbody"><div class="tag">تقنية</div><h3>كيف يغيّر الذكاء الاصطناعي حياتنا؟</h3><p>نظرة مبسطة إلى أدوات الذكاء الاصطناعي وكيف يمكن الاستفادة منها في الحياة اليومية.</p><div class="meta">مقال تجريبي · أضف تاريخ النشر</div></div></article>
-<article class="card" data-cat="صحة"><div class="thumb">🩺</div><div class="cardbody"><div class="tag">صحة وعلوم</div><h3>المعلومة الصحية من مصدر موثوق</h3><p>كيف نميّز بين النصيحة العامة والمعلومة الطبية التي تحتاج إلى مصدر علمي موثوق؟</p><div class="meta">مقال تجريبي · أضف تاريخ النشر</div></div></article>
-<article class="card" data-cat="تطوير الذات"><div class="thumb">🌱</div><div class="cardbody"><div class="tag">تطوير الذات</div><h3>خطوات بسيطة لتنظيم يومك</h3><p>ترتيب الأولويات وتقسيم المهام يساعدان على جعل اليوم أكثر وضوحاً وهدوءاً.</p><div class="meta">مقال تجريبي · أضف تاريخ النشر</div></div></article>
-<article class="card" data-cat="خواطر"><div class="thumb">🌙</div><div class="cardbody"><div class="tag">خواطر</div><h3>مساحة للأفكار المختلفة</h3><p>ليس ضرورياً أن تتشابه اهتماماتنا؛ جمال المعرفة في تنوّع الأسئلة ووجهات النظر.</p><div class="meta">مقال تجريبي · أضف تاريخ النشر</div></div></article>
-</div><div class="empty" id="empty">ما لقينا مقالات تطابق بحثك.</div>
-</section>
-<section class="wrap" id="about"><div class="about"><div class="avatar">ح</div><div><h2>من أنا؟</h2><p>أنا حسين، وهذه مدونتي الشخصية. أنشأتها لتكون مساحة أشارك فيها اهتماماتي وأفكاري وما أتعلمه، وأرحّب بكل قارئ يبحث عن معلومة أو فكرة جديدة.</p></div></div></section>
+ <section id="home">
+  <div class="toolbar"><h2 class="section-title">المواد الدراسية</h2><input id="search" class="search" placeholder="ابحث عن مادة..."></div>
+  <div class="filters"><button class="active" data-filter="الكل">الكل</button><button data-filter="أساسية">المواد الأساسية</button><button data-filter="ثانوية">المواد الثانوية</button></div>
+  <h3 class="section-title">المواد الأساسية</h3><div id="coreGrid" class="grid"></div>
+  <h3 class="section-title">المواد الثانوية</h3><div id="secondaryGrid" class="grid"></div>
+ </section>
+ <section id="subjectPage" class="hidden">
+  <button class="secondary back" id="backHome">← رجوع للمواد</button>
+  <div class="card"><div class="muted" id="subjectEnglish"></div><h2 id="subjectName"></h2><div id="subjectDescription" class="muted"></div><div id="subjectMode" class="pill"></div></div>
+  <div class="tabs" id="subjectTabs"></div><div class="card" id="contentList"></div>
+ </section>
+ <section id="adminPanel" class="card admin-panel hidden">
+  <div class="toolbar"><div><h2>لوحة الإدارة</h2><div class="muted" id="adminEmail"></div></div><button class="danger" id="logout">تسجيل الخروج</button></div>
+  <div class="admin-actions"><button id="addSubject">إضافة مادة</button><button id="addMaterial">رفع ملزمة / ملف</button><button id="addExam">إضافة امتحان</button><button id="addQuestion">إضافة سؤال وجواب</button></div>
+  <div class="notice">الملفات المرفوعة إلى مساحة التخزين العامة يمكن للطلاب فتحها. لا ترفع ملفات خاصة أو بيانات شخصية.</div>
+  <div id="adminSubjects"></div>
+ </section>
 </main>
-<footer><div class="wrap">© <span id="year"></span> مدونة حسين — جميع الحقوق محفوظة.</div></footer>
+<footer>Pharma Academy · أكاديمية الصيدلة</footer>
+<div id="modal" class="modal hidden"><div class="modal-box"><div class="toolbar"><h2 id="modalTitle">الإدارة</h2><button class="secondary" id="modalClose">إغلاق</button></div><div id="modalBody"></div></div></div>
 <script>
-const chips=[...document.querySelectorAll('.chip')], cards=[...document.querySelectorAll('.card')], search=document.getElementById('search');let category='الكل';
-function filter(){let q=search.value.trim().toLowerCase(),shown=0;cards.forEach(c=>{let ok=(category==='الكل'||c.dataset.cat===category)&&c.innerText.toLowerCase().includes(q);c.style.display=ok?'':'none';if(ok)shown++});document.getElementById('empty').style.display=shown?'none':'block'}
-chips.forEach(b=>b.addEventListener('click',()=>{chips.forEach(x=>x.classList.remove('active'));b.classList.add('active');category=b.dataset.cat;filter()}));search.addEventListener('input',filter);document.getElementById('year').textContent=new Date().getFullYear();
+const SUPABASE_URL = "https://cvuvozpihufryjwirwwb.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_5PZyP7ydzfwtARTn7AgSjg_0Rnu1dbH";
+const BUCKET = "study-materials";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+let subjects=[], currentSubject=null, currentTab="materials", filter="الكل", isAdmin=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function showModal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modal").classList.remove("hidden")}
+function closeModal(){$("modal").classList.add("hidden")}
+$("modalClose").onclick=closeModal;
+async function loadSubjects(){
+ const {data,error}=await db.from("subjects").select("*").order("id");
+ if(error){$("coreGrid").innerHTML='<div class="empty">تعذر تحميل المواد. تحقق من اتصال Supabase.</div>';return}
+ subjects=data||[];renderSubjects();if(currentSubject)openSubject(currentSubject.id,currentTab);
+}
+function renderSubjects(){
+ const q=$("search").value.trim().toLowerCase();
+ const list=subjects.filter(s=>(filter==="الكل"||s.category===filter)&&(`${s.name} ${s.description||""}`).toLowerCase().includes(q));
+ const card=s=>{const parts=String(s.name).split(" - ");return `<div class="card subject" data-id="${s.id}"><div class="en" dir="auto">${esc(parts[0])}</div><h3>${esc(parts.slice(1).join(" - ")||s.name)}</h3><span class="pill">${esc(s.category||"أساسية")}</span></div>`};
+ $("coreGrid").innerHTML=list.filter(s=>(s.category||"أساسية")==="أساسية").map(card).join("")||'<div class="empty">لا توجد مواد هنا حالياً</div>';
+ $("secondaryGrid").innerHTML=list.filter(s=>s.category==="ثانوية").map(card).join("")||'<div class="empty">لا توجد مواد هنا حالياً</div>';
+ document.querySelectorAll(".subject").forEach(el=>el.onclick=()=>openSubject(Number(el.dataset.id),"materials"));
+}
+$("search").addEventListener("input",renderSubjects);
+document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));renderSubjects()});
+$("backHome").onclick=()=>{$("subjectPage").classList.add("hidden");$("home").classList.remove("hidden");currentSubject=null};
+async function openSubject(id,tab="materials"){
+ currentSubject=subjects.find(s=>s.id===id);if(!currentSubject)return;currentTab=tab;
+ $("home").classList.add("hidden");$("subjectPage").classList.remove("hidden");
+ const parts=String(currentSubject.name).split(" - ");$("subjectEnglish").textContent=parts[0];$("subjectName").textContent=parts.slice(1).join(" - ")||currentSubject.name;
+ $("subjectDescription").textContent=currentSubject.description||"";$("subjectMode").textContent=currentSubject.study_mode||"";
+ const tabs=[["materials","الملازم والملفات"],["questions","الأسئلة والأجوبة"],["exams","الامتحانات"]];
+ $("subjectTabs").innerHTML=tabs.map(([v,t])=>`<button class="${tab===v?"active":""}" data-tab="${v}">${t}</button>`).join("");
+ document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>openSubject(id,b.dataset.tab));
+ const table=tab==="materials"?"materials":tab==="questions"?"questions":"exams";
+ const {data,error}=await db.from(table).select("*").eq("subject_id",id).order("id",{ascending:false});
+ if(error){$("contentList").innerHTML='<div class="empty">تعذر تحميل المحتوى.</div>';return}
+ if(!data?.length){$("contentList").innerHTML='<div class="empty">لا يوجد محتوى مضاف لهذه المادة حالياً.</div>';return}
+ $("contentList").innerHTML=data.map(x=>{
+  if(tab==="questions")return `<div class="item"><div class="item-title">${esc(x.question)}</div><details><summary>عرض الجواب</summary><p>${esc(x.answer)}</p></details></div>`;
+  return `<div class="item"><div class="item-title">${esc(x.title)}</div><div class="item-actions"><a href="${esc(x.file_url)}" target="_blank" rel="noopener">فتح / تحميل الملف ↗</a></div></div>`;
+ }).join("");
+}
+$("adminOpen").onclick=async()=>{
+ const {data:{session}}=await db.auth.getSession();
+ if(session){showAdmin(session);return}
+ showModal("دخول الإدارة",`<form id="loginForm" class="formgrid"><label>البريد الإلكتروني<input name="email" type="email" required></label><label>كلمة المرور<input name="password" type="password" required></label><button>تسجيل الدخول</button><p class="muted">الدخول مخصص لصاحب الموقع فقط.</p></form>`);
+ $("loginForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const {data,error}=await db.auth.signInWithPassword({email:f.get("email"),password:f.get("password")});if(error){alert("تعذر تسجيل الدخول: "+error.message);return}closeModal();showAdmin(data.session)};
+};
+async function showAdmin(session){isAdmin=true;$("adminPanel").classList.remove("hidden");$("adminEmail").textContent=session.user.email;renderAdmin();$("adminPanel").scrollIntoView({behavior:"smooth"});}
+$("logout").onclick=async()=>{await db.auth.signOut();isAdmin=false;$("adminPanel").classList.add("hidden")};
+function renderAdmin(){
+ $("adminSubjects").innerHTML='<h3>المواد والمحتوى</h3>'+subjects.map(s=>`<div class="item"><b>${esc(s.name)}</b> <span class="muted">(${esc(s.category||"أساسية")})</span><div class="item-actions"><button class="secondary" data-edit-sub="${s.id}">تعديل المادة</button><button class="danger" data-del-sub="${s.id}">حذف المادة</button></div></div>`).join("");
+ document.querySelectorAll("[data-edit-sub]").forEach(b=>b.onclick=()=>subjectForm(Number(b.dataset.editSub)));
+ document.querySelectorAll("[data-del-sub]").forEach(b=>b.onclick=()=>deleteSubject(Number(b.dataset.delSub)));
+}
+function subjectOptions(){return subjects.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join("")}
+$("addSubject").onclick=()=>subjectForm();
+function subjectForm(id){
+ const s=subjects.find(x=>x.id===id)||{};
+ showModal(id?"تعديل المادة":"إضافة مادة",`<form id="subjectForm" class="formgrid"><label>اسم المادة (الإنكليزي - العربي)<input name="name" required value="${esc(s.name||"")}"></label><label>الوصف<textarea name="description">${esc(s.description||"")}</textarea></label><label>التصنيف<select name="category"><option ${s.category!=="ثانوية"?"selected":""}>أساسية</option><option ${s.category==="ثانوية"?"selected":""}>ثانوية</option></select></label><label>نوع الدراسة<input name="study_mode" value="${esc(s.study_mode||"نظري وعملي")}"></label><button>حفظ</button></form>`);
+ $("subjectForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const row={name:f.get("name"),description:f.get("description"),category:f.get("category"),study_mode:f.get("study_mode")};const res=id?await db.from("subjects").update(row).eq("id",id):await db.from("subjects").insert(row);if(res.error){alert(res.error.message);return}closeModal();await loadSubjects();renderAdmin()};
+}
+async function deleteSubject(id){if(!confirm("حذف المادة؟ قد يؤدي ذلك إلى حذف ارتباط محتوياتها بها."))return;const r=await db.from("subjects").delete().eq("id",id);if(r.error){alert(r.error.message);return}await loadSubjects();renderAdmin()}
+$("addMaterial").onclick=()=>contentForm("materials");
+$("addExam").onclick=()=>contentForm("exams");
+$("addQuestion").onclick=()=>contentForm("questions");
+function contentForm(table){
+ const isQ=table==="questions",title=table==="materials"?"رفع ملزمة / ملف":table==="exams"?"إضافة امتحان":"إضافة سؤال وجواب";
+ showModal(title,`<form id="contentForm" class="formgrid"><label>المادة<select name="subject_id" required>${subjectOptions()}</select></label>${isQ?'<label>السؤال<textarea name="question" required></textarea></label><label>الجواب<textarea name="answer" required></textarea></label>':'<label>عنوان الملف<input name="title" required></label><label>اختيار الملف<input name="file" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png" required></label>'}<button>حفظ</button></form>`);
+ $("contentForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);let row={subject_id:Number(f.get("subject_id"))};
+  if(isQ){row.question=f.get("question");row.answer=f.get("answer")}
+  else{const file=f.get("file");const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const path=`${Date.now()}-${safe}`;const up=await db.storage.from(BUCKET).upload(path,file,{upsert:false});if(up.error){alert("فشل رفع الملف: "+up.error.message);return}const {data:urlData}=db.storage.from(BUCKET).getPublicUrl(path);row.title=f.get("title");row.file_url=urlData.publicUrl;if(table==="materials")row.file_type=file.type||file.name.split(".").pop(); }
+  const res=await db.from(table).insert(row);if(res.error){alert("لم يتم الحفظ: "+res.error.message);return}closeModal();alert("تمت الإضافة بنجاح");if(currentSubject)openSubject(currentSubject.id,currentTab);
+ };
+}
+(async()=>{await loadSubjects();const {data:{session}}=await db.auth.getSession();if(session)showAdmin(session);db.auth.onAuthStateChange((_event,session)=>{if(!session){isAdmin=false;$("adminPanel").classList.add("hidden")}})})();
 </script>
-</body></html>
+</body>
+</html>
